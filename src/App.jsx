@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -12,6 +12,12 @@ function App() {
   { id: 3, name: 'France', gold: 0 },
   {id: 4, name: 'Mexico', gold: 1}
   ]);
+  const medals = useRef([
+  { id: 1, name: "gold" },
+  { id: 2, name: "silver" },
+  { id: 3, name: "bronze" },
+]);
+const medalArr = medals.current;
 
   function handleDelete(countryId) {
     console.log(`delete country: ${countryId}`);
@@ -19,11 +25,13 @@ function App() {
   }
   return (
     <>
+    <div className="countries">
       {/* <Country/>
       <Country/> */}
       {countries.map((country) => (
-        <Country key={country.id} id={country.id} name={country.name} gold={country.gold} onDelete={handleDelete}/>
+        <Country key={country.id} id={country.id} name={country.name} medals={medalArr} onDelete={handleDelete}/>
         ))}
+        </div>
     </>
   )
 }
